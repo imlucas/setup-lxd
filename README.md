@@ -31,7 +31,7 @@ The snap install or refresh is retried with backoff, because the Snap Store
 times out often enough to fail CI. Tune it with `attempts` (5 by default) and
 `retry-delay` (15 seconds before the first retry, doubling up to 60):
 ```yaml
-uses: canonical/setup-lxd@main
+uses: postmanlabs/setup-lxd@main
 with:
   attempts: 3
   retry-delay: 10

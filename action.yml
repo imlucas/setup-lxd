@@ -50,6 +50,14 @@ runs:
         else
           action=install
         fi
+        for value in "${INPUT_ATTEMPTS}" "${INPUT_RETRY_DELAY}"; do
+          case "${value}" in
+            ''|*[!0-9]*)
+              echo "::error::attempts and retry-delay must be whole numbers, got '${INPUT_ATTEMPTS}' and '${INPUT_RETRY_DELAY}'"
+              exit 1
+              ;;
+          esac
+        done
         delay="${INPUT_RETRY_DELAY}"
         max_delay=$(( delay > 60 ? delay : 60 ))
         for attempt in $(seq 1 "${INPUT_ATTEMPTS}"); do
